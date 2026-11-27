@@ -1,0 +1,31 @@
+[
+    {
+        "accountid": 11,
+        "username": "smile",
+        "email": "thejoker@gmail.com",
+        "phone_number": "8645678910",
+        "password": "jokergas",
+        "usertype": "rest_mgr",
+        "lastlogin": "2026-03-01T14:30:00Z",
+        "preference": {
+            "notification": "SMS",
+            "payment_type": "card",
+            "promotions": true
+        }
+    },
+    {
+        "accountid": 12,
+        "username": "jester",
+        "email": "harleyquinn@gmail.com",
+        "phone_number": "8646789101",
+        "password": "drj",
+        "usertype": "rest_mgr",
+        "lastlogin": "2026-02-01T14:30:00Z",
+        "preference": {
+            "notification": "SMS",
+            "payment_type": "card",
+            "promotions": true
+        }
+    }
+
+]

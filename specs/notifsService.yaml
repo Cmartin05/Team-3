@@ -1,0 +1,296 @@
+openapi: 3.0.03
+info:
+  version: 1.0.0
+  title: Tiger Chow Notifications API
+  description: API for managing TigerChow notification types and notification transactions.
+
+servers:
+  - url: <<notifsURL>>
+
+paths:
+  /notifs/notiftypes:
+    post:
+      description: Creates a new notification type for password updates or order status changes.
+      operationId: postNotifType
+      requestBody:
+        required: true
+        description: Notification type information to create.
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateNotifType"
+      responses:
+        "200":
+          description: Successfully created a new notification type.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  notiftypeid:
+                    type: integer
+                    description: Unique identifier assigned to the new notification type.
+        "400":
+          $ref: "#/components/responses/400Error"
+        "500":
+          $ref: "#/components/responses/500Error"
+
+    get:
+      description: Returns all notification types.
+      operationId: getNotifTypes
+      responses:
+        "200":
+          description: Successfully returned an array of notification types.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NotifType"
+        "400":
+          $ref: "#/components/responses/400Error"
+        "500":
+          $ref: "#/components/responses/500Error"
+
+    delete:
+      description: Deletes all notification types for testing reset purposes.
+      operationId: deleteAllNotifTypes
+      responses:
+        "200":
+          description: Successfully deleted all notification types.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    description: Confirmation message.
+        "400":
+          $ref: "#/components/responses/400Error"
+        "500":
+          $ref: "#/components/responses/500Error"
+
+
+  /notifs/notiftypes/notiftypename={notiftypename}:
+    delete:
+      description: Deletes a specific notification type by notification type id.
+      operationId: deleteNotifTypeById
+      parameters:
+        - $ref: "#/components/parameters/notiftypeid"
+      responses:
+        "200":
+          description: Successfully deleted the requested notification type.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    description: Confirmation message.
+        "400":
+          $ref: "#/components/responses/400Error"
+        "404":
+          $ref: "#/components/responses/404Error"
+        "500":
+          $ref: "#/components/responses/500Error"
+
+
+  /notifs/notifications:
+    get:
+      description: Returns a list of notificactions. Results can be filtered by notification type, notification id, account id, and order id using query parameters.
+      operationId: getNotifications
+      parameters:
+        - $ref: "#/components/parameters/Sort"
+        - $ref: "#/components/parameters/Type"
+      responses:
+        "200":
+          description: Successfully returned a list of notifications that match the provided filters.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Notifications"
+        "400":
+          $ref: "#/components/responses/400Error"
+    post:
+      description: Creates a new notification for a status change or password change and stores it in the database.
+      operationId: postNotification
+      requestBody:
+        required: true
+        description: Information required to create a new notification.
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateNotification"
+      responses:
+        "201":
+          description: Successfully created a new notification and returned the generated notification ID.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accountid:
+                    type: integer
+                    description: Unique identifier assigned to the newly created account.
+        "400":
+          $ref: "#/components/responses/400Error"
+    delete:
+      description: Deletes all notifications in the database. Intended for testing and reset purposes.
+      operationId: deleteAllNotifications
+      responses:
+        "200":
+          description: Successfully deleted all notifications.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    description: Confirmation message indicating all notifications were deleted.
+        "400":
+          $ref: "#/components/responses/400Error"
+
+  /notifs/notifications/acctid={acctid}:
+    get:
+      description: Retrieves a single notification by its unique account ID.
+      operationId: getAccountbyID
+      parameters:
+        - $ref: "#/components/parameters/acctid"
+      responses:
+        "200":
+          description: Successfully returned the requested notification.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Notifications"
+        "400":
+          $ref: "#/components/responses/400Error"
+        "404":
+          $ref: "#/components/responses/404Error"
+
+    delete:
+      description: Deletes a single account identified by account ID.
+      operationId: deleteNotificationbyID
+      parameters:
+        - $ref: "#/components/parameters/acctid"
+      responses:
+        "200":
+          description: Successfully deleted the requested notification.
+        "400":
+          $ref: "#/components/responses/400Error"
+        "404":
+          $ref: "#/components/responses/404Error"
+
+  /notifs/notifications/notiftypeid={notiftypeid}:
+    get:
+      description: Retrieves a list of notifications, filtered by notification type.
+      operationId: getNotificationsbyTypeID
+      parameters:
+        - $ref: "#/components/parameters/acctid"
+      responses:
+        "200":
+          description: Successfully returned a list of notifications that match the provided filters.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Notifications"
+        "400":
+          $ref: "#/components/responses/400Error"
+        "404":
+          $ref: "#/components/responses/404Error"
+    delete:
+      description: Deletes a single account identified by notification type ID.
+      operationId: deleteNotificationbyTypeID
+      parameters:
+        - $ref: "#/components/parameters/acctid"
+      responses:
+        "200":
+          description: Successfully deleted the requested notifications that match the provided filters.
+        "400":
+          $ref: "#/components/responses/400Error"
+        "404":
+          $ref: "#/components/responses/404Error"
+
+components:
+  schemas:
+    NotifTypeName:
+      type: string
+      enum:
+        - password changed
+        - order received
+        - order being prepared
+        - order ready for delivery
+        - order out for delivery'
+        - order delivered
+        - order cancelled
+
+    CreateNotifType:
+      type: object
+      required:
+        - notiftypename
+        - messagetext
+      properties:
+        notiftypename:
+          $ref: "#/components/schemas/NotifTypeName"
+        messagetext:
+          type: string
+
+    NotifType:
+      type: object
+      required:
+        - notiftypeid
+        - notiftypename
+        - messagetext
+      properties:
+        notiftypeid:
+          type: integer
+        notiftypename:
+          $ref: "#/components/schemas/NotifTypeName"
+        messagetext:
+          type: string
+
+    CreateNotification:
+      type: object
+      required:
+        - notiftypeid
+        - accountid
+      properties:
+        notiftypeid:
+          type: integer
+        accountid:
+          type: integer
+        orderid:
+          type: integer
+      
+    Notification:
+      type: object
+      required:
+        - notificationid
+        - notiftypeid
+        - accountid
+      properties:
+        notificationid:
+          type: integer
+        notiftypeid:
+          type: integer
+        accountid:
+          type: integer
+        orderid:
+          type: integer
+
+  parameters:
+    notiftypename:
+
+    acctid:
+
+    notiftypeid:
+
+  responses:
+    400Error:
+
+    404Error:

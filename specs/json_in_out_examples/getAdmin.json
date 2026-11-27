@@ -1,0 +1,31 @@
+[
+    {
+        "accountid": 13,
+        "username": "bestdad",
+        "email": "darthvader@gmail.com",
+        "phone_number": "8647891011",
+        "password": "deathstar",
+        "usertype": "admin",
+        "lastlogin": "2026-03-01T14:30:00Z",
+        "preference": {
+            "notification": "SMS",
+            "payment_type": "card",
+            "promotions": true
+        }
+    },
+    {
+        "accountid": 14,
+        "username": "bestemperor",
+        "email": "palpatine@gmail.com",
+        "phone_number": "8648910111",
+        "password": "lightning",
+        "usertype": "admin",
+        "lastlogin": "2026-02-01T14:30:00Z",
+        "preference": {
+            "notification": "SMS",
+            "payment_type": "card",
+            "promotions": true
+        }
+    }
+
+]

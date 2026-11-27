@@ -1,0 +1,31 @@
+[
+    {
+        "accountid": 3,
+        "username": "henry_jones",
+        "email": "henryjones@gmail.com",
+        "phone_number": "8644096034",
+        "password": "sirrichard",
+        "usertype": "business",
+        "lastlogin": "2026-03-04T14:30:00Z",
+        "preference": {
+            "notification": "email",
+            "payment_type": "paypal",
+            "promotions": true
+        }
+    },
+    {
+        "accountid": 4,
+        "username": "henry_jones_jr",
+        "email": "henryjonesjr@gmail.com",
+        "phone_number": "8644096034",
+        "password": "indiana",
+        "usertype": "business",
+        "lastlogin": "2026-03-03T14:30:00Z",
+        "preference": {
+            "notification": "SMS",
+            "payment_type": "cash",
+            "promotions": true
+        }
+    }
+
+]

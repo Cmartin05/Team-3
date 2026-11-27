@@ -1,0 +1,289 @@
+openapi: 3.0.3
+info:
+  version: 1.0.0
+  title: Tiger Chow Accounts API
+  description: API for managing TigerChow customer and employee accounts. Supports customer registration, employee account creation, account lookup by ID, filtering accounts by type, sorting accounts by last login, updating account fields such as preferences or password, deleting individual accounts, and deleting all accounts for testing.
+
+servers:
+  - url: <<accountsURL>>
+
+paths:
+  /accounts:
+    get:
+      description: Returns a list of TigerChow accounts. Results can be filtered by account type and sorted by last login using query parameters.
+      operationId: getAccounts
+      parameters:
+        - $ref: "#/components/parameters/Sort"
+        - $ref: "#/components/parameters/Type"
+      responses:
+        "200":
+          description: Successfully returned a list of accounts that match the provided filters.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Account"
+        "400":
+          $ref: "#/components/responses/400Error"
+
+    post:
+      description: Creates a new TigerChow account for a customer or employee and stores it in the database.
+      operationId: postAccount
+      requestBody:
+        required: true
+        description: Information required to create a new account.
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAccount"
+      responses:
+        "201":
+          description: Successfully created a new account and returned the generated account ID.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accountid:
+                    type: integer
+                    description: Unique identifier assigned to the newly created account.
+        "400":
+          $ref: "#/components/responses/400Error"
+
+    delete:
+      description: Deletes all accounts in the database. Intended for testing and reset purposes.
+      operationId: deleteAllAccounts
+      responses:
+        "200":
+          description: Successfully deleted all accounts.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    description: Confirmation message indicating all accounts were deleted.
+        "400":
+          $ref: "#/components/responses/400Error"
+
+  /accounts/{accountid}:
+    get:
+      description: Retrieves a single account by its unique account ID.
+      operationId: getAccountbyID
+      parameters:
+        - $ref: "#/components/parameters/accountid"
+      responses:
+        "200":
+          description: Successfully returned the requested account.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+        "400":
+          $ref: "#/components/responses/400Error"
+        "404":
+          $ref: "#/components/responses/404Error"
+
+    patch:
+      description: Updates a specific editable field in an account, such as preferences, payment type, notification type, or password.
+      operationId: updateAccountbyID
+      parameters:
+        - $ref: "#/components/parameters/accountid"
+      requestBody:
+        required: true
+        description: The field to update and the new value to apply to that field.
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AccountUpdate"
+      responses:
+        "200":
+          description: Successfully updated the account and returned the updated account record.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+        "400":
+          $ref: "#/components/responses/400Error"
+        "404":
+          $ref: "#/components/responses/404Error"
+
+    delete:
+      description: Deletes a single account identified by account ID.
+      operationId: deleteAccountbyID
+      parameters:
+        - $ref: "#/components/parameters/accountid"
+      responses:
+        "200":
+          description: Successfully deleted the requested account.
+        "400":
+          $ref: "#/components/responses/400Error"
+        "404":
+          $ref: "#/components/responses/404Error"
+
+components:
+  schemas:
+    accounttype:
+      type: string
+      description: Role or category assigned to the TigerChow account.
+      enum:
+        - customer
+        - business
+        - CSR
+        - admin
+        - rest_emp
+        - rest_mgr
+        - driver
+
+    CreateAccount:
+      type: object
+      description: Request body used to create a new TigerChow account.
+      required:
+        - username
+        - email
+        - phone_number
+        - password
+        - usertype
+      properties:
+        username:
+          type: string
+          description: Name used to identify the account holder.
+        email:
+          type: string
+          description: Email address associated with the account.
+        phone_number:
+          type: string
+          description: Phone number associated with the account.
+        password:
+          type: string
+          description: Password used for account login.
+        usertype:
+          $ref: "#/components/schemas/accounttype"
+        preference:
+          type: object
+          description: Optional account preferences selected by the user.
+          properties:
+            notification:
+              type: string
+              description: Preferred method for receiving order notifications.
+              enum: [SMS, email]
+            payment_type:
+              type: string
+              description: Preferred payment method saved on the account.
+              enum: [card, paypal, cash]
+            promotions:
+              type: boolean
+              description: Indicates whether the account is opted in to promotions.
+
+    Account:
+      type: object
+      description: Represents a TigerChow customer or employee account stored in the system.
+      required:
+        - username
+        - email
+        - phone_number
+        - password
+      properties:
+        accountid:
+          type: integer
+          description: Unique identifier for the account.
+        username:
+          type: string
+          description: Name used to identify the account holder.
+        email:
+          type: string
+          description: Email address associated with the account.
+        phone_number:
+          type: string
+          description: Phone number associated with the account.
+        password:
+          type: string
+          description: Password currently stored for the account.
+        usertype:
+          $ref: "#/components/schemas/accounttype"
+        lastlogin:
+          type: string
+          format: date-time
+          description: Date and time of the account's most recent login.
+        preference:
+          type: object
+          description: Stored account preferences for notifications, payment type, and promotions.
+          properties:
+            notification:
+              type: string
+              description: Preferred method for receiving order notifications.
+              enum: [SMS, email]
+            payment_type:
+              type: string
+              description: Preferred payment method for the account.
+              enum: [card, paypal, cash]
+            promotions:
+              type: boolean
+              description: Indicates whether the user has promotions enabled.
+
+    AccountUpdate:
+      type: object
+      description: Request body used to update a single field in an account.
+      required:
+        - updatefield
+        - updatevalue
+      properties:
+        updatefield:
+          type: string
+          description: Name of the field that will be updated.
+        updatevalue:
+          description: New value that will replace the current value of the selected field.
+          oneOf:
+            - type: string
+            - type: integer
+            - type: boolean
+            - type: object
+
+  parameters:
+    Sort:
+      name: sort
+      in: query
+      description: Sorts returned accounts by last login in ascending or descending order.
+      schema:
+        type: string
+        enum: [asc, desc]
+
+    Type:
+      name: type
+      in: query
+      description: Filters returned accounts by account type.
+      schema:
+        $ref: "#/components/schemas/accounttype"
+
+    accountid:
+      name: accountid
+      in: path
+      description: Unique identifier of the account to retrieve, update, or delete.
+      required: true
+      schema:
+        type: integer
+
+  responses:
+    400Error:
+      description: Invalid request due to missing, malformed, or unsupported input.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+                description: Explanation of why the request was invalid.
+
+    404Error:
+      description: The requested account could not be found.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+                description: Explanation that the requested account does not exist.

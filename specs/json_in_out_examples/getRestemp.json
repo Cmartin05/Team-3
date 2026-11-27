@@ -1,0 +1,31 @@
+[
+    {
+        "accountid": 9,
+        "username": "thedarkknight",
+        "email": "brucewayne@gmail.com",
+        "phone_number": "8643456789",
+        "password": "alfredbuttler",
+        "usertype": "rest_emp",
+        "lastlogin": "2026-03-01T14:30:00Z",
+        "preference": {
+            "notification": "SMS",
+            "payment_type": "card",
+            "promotions": true
+        }
+    },
+    {
+        "accountid": 10,
+        "username": "alfredbutler",
+        "email": "alfred@gmail.com",
+        "phone_number": "8644567891",
+        "password": "masterwayne",
+        "usertype": "rest_emp",
+        "lastlogin": "2026-02-01T14:30:00Z",
+        "preference": {
+            "notification": "SMS",
+            "payment_type": "card",
+            "promotions": true
+        }
+    }
+
+]

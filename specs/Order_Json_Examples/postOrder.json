@@ -1,0 +1,21 @@
+{
+  "customerid": 501,
+  "addressfordelivery": "123 Main St",
+  "restaurant": "Chick-fil-A",
+  "orderstatus": "orders received",
+  "special instructions": "No pickles",
+  "orderitems": [
+    {
+      "food name": "Chicken Sandwich",
+      "qty": 1,
+      "size": "Regular",
+      "price": 6
+    },
+    {
+      "food name": "Fries",
+      "qty": 1,
+      "size": "Medium",
+      "price": 3
+    }
+  ]
+}

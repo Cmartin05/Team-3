@@ -1,0 +1,31 @@
+[
+    {
+        "accountid": 7,
+        "username": "skyguy",
+        "email": "anakinskywalker@gmail.com",
+        "phone_number": "8640101010",
+        "password": "podracing",
+        "usertype": "drivers",
+        "lastlogin": "2026-03-01T14:30:00Z",
+        "preference": {
+            "notification": "SMS",
+            "payment_type": "card",
+            "promotions": true
+        }
+    },
+    {
+        "accountid": 8,
+        "username": "red5",
+        "email": "lukeskywalker@gmail.com",
+        "phone_number": "8642345678",
+        "password": "alderaan",
+        "usertype": "drivers",
+        "lastlogin": "2026-02-01T14:30:00Z",
+        "preference": {
+            "notification": "SMS",
+            "payment_type": "card",
+            "promotions": true
+        }
+    }
+
+]

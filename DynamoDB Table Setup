@@ -1,0 +1,15 @@
+## Orders DynamoDB Table Setup
+
+Table Name: ordersapid  
+Partition Key: orderid (Number)  
+
+Optional Indexes:
+- orderstatus (String)
+- customerid (Number)
+
+Example Item:
+{
+  "orderid": 1001,
+  "customerid": 501,
+  "orderstatus": "orders received"
+}

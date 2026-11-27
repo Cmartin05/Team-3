@@ -1,0 +1,31 @@
+[
+    {
+        "accountid": 1,
+        "username": "bbarre4",
+        "email": "bbarre4@clemson.edu",
+        "phone_number": "8644096034",
+        "password": "pass123",
+        "usertype": "customer",
+        "lastlogin": "2026-03-01T14:30:00Z",
+        "preference": {
+            "notification": "SMS",
+            "payment_type": "card",
+            "promotions": true
+        }
+    },
+    {
+        "accountid": 2,
+        "username": "bbarrettm33",
+        "email": "bbarrettm33@gmail.com",
+        "phone_number": "8644096034",
+        "password": "pass1234",
+        "usertype": "customer",
+        "lastlogin": "2026-02-01T14:30:00Z",
+        "preference": {
+            "notification": "SMS",
+            "payment_type": "card",
+            "promotions": true
+        }
+    }
+
+]

@@ -1,0 +1,31 @@
+[
+    {
+        "accountid": 5,
+        "username": "jenny867",
+        "email": "jenny@gmail.com",
+        "phone_number": "8648675309",
+        "password": "8675309",
+        "usertype": "CSR",
+        "lastlogin": "2026-03-01T14:30:00Z",
+        "preference": {
+            "notification": "SMS",
+            "payment_type": "card",
+            "promotions": true
+        }
+    },
+    {
+        "accountid": 6,
+        "username": "john_doe",
+        "email": "johndoe@gmail.com",
+        "phone_number": "8641234567",
+        "password": "j0hnd03",
+        "usertype": "CSR",
+        "lastlogin": "2026-02-01T14:30:00Z",
+        "preference": {
+            "notification": "SMS",
+            "payment_type": "card",
+            "promotions": true
+        }
+    }
+
+]

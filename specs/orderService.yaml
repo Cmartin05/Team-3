@@ -1,0 +1,325 @@
+openapi: 3.0.3
+info:
+  version: 1.0.0
+  title: Tiger Chow Orders API
+  description: API for Tiger Chow orders service 
+
+servers:
+  # the URL below is a variable for storing the URL
+  - url: <<ordersURL>>
+
+security:
+  - UserSecurity: []
+
+paths:
+  /orders:
+    get:
+      description: Returns a list of orders
+      operationId: getOrders
+      parameters:
+        - $ref: "#/components/parameters/customerid"
+        - $ref: "#/components/parameters/orderstatus"
+        - $ref: "#/components/parameters/delivererid"
+      responses:
+        '200':
+          description: List of orders successfully returned
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Order"
+        '400':
+          $ref: "#/components/responses/400Error"
+
+    post:
+      description: Gives the ability to add a new order
+      operationId: postOrder
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateOrder" 
+      responses:
+        '201':
+          description: Successfully created a new order
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  orderid:
+                    type: integer
+        '400':
+          $ref: "#/components/responses/400Error"
+
+    delete:
+      description: Delete all orders for testing reset
+      operationId: deleteAllOrders
+      responses:
+        '200':
+          description: Successfully deleted all orders
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        "400":
+          $ref: "#/components/responses/400Error"
+
+  /orders/{orderid}:
+    get:
+      description: Returns a single order by orderid
+      operationId: getOrderById
+      parameters:
+        - $ref: "#/components/parameters/orderid"
+      responses:
+        '200':
+          description: Order successfully returned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "400":
+          $ref: "#/components/responses/400Error"
+        "404":
+          $ref: "#/components/responses/404Error"
+    
+    patch:
+      description: Updates order items or special instructions for an existing order
+      operationId: updateOrderById
+      parameters:
+        - $ref: "#/components/parameters/orderid"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenericUpdate"
+      responses:
+        '200':
+          description: Order successfully updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        '400':
+          $ref: "#/components/responses/400Error"
+        '404':
+          $ref: "#/components/responses/404Error"
+
+  /orders/{orderid}/status:
+    get:
+      description: Returns the current status of an order
+      operationId: getOrderStatusById
+      parameters:
+        - $ref: "#/components/parameters/orderid"
+      responses:
+        '200':
+          description: Order status successfully returned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StatusUpdate"
+        "400":
+          $ref: "#/components/responses/400Error"
+        "404":
+          $ref: "#/components/responses/404Error"
+    patch:
+      description: Updates the status of an existing order
+      operationId: updateOrderStatusById
+      parameters:
+        - $ref: "#/components/parameters/orderid"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StatusUpdate"
+      responses:
+        '200':
+          description: Order status successfully updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        '400':
+          $ref: "#/components/responses/400Error"
+        '404':
+          $ref: "#/components/responses/404Error"
+
+components:
+  securitySchemes:
+    UserSecurity:
+      type: http
+      scheme: basic
+
+  schemas:
+    OrderStatus:
+      type: string
+      enum:
+        - cancelled
+        - orders received
+        - being prepared
+        - ready for delivery
+        - out for delivery
+        - delivered
+
+    FoodItem:
+      type: object
+      properties:
+        "food name":
+          type: string
+        qty:
+          type: integer
+        size:
+          type: string
+        price:
+          type: integer
+      required:
+        - "food name"
+        - qty
+        - size
+        - price
+
+    CreateOrder:
+      type: object
+      required:
+        - customerid
+        - addressfordelivery
+        - orderstatus
+        - restaurant
+        - orderitems
+      properties:
+        customerid:
+          type: integer
+        addressfordelivery:
+          type: string
+        delivererid:
+          type: integer
+        orderstatus:
+          $ref: "#/components/schemas/OrderStatus"
+        restaurant:
+          type: string
+        "special instructions":
+          type: string
+        orderitems:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoodItem"
+    
+    Order:
+      type: object
+      properties:
+        orderid:
+          type: integer
+        customerid:
+          type: integer
+        addressfordelivery:
+          type: string
+        delivererid:
+          type: integer
+        orderstatus:
+          $ref: "#/components/schemas/OrderStatus"
+        restaurant:
+          type: string
+        "special instructions":
+          type: string
+        orderitems:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoodItem"
+      required:
+        - customerid
+        - addressfordelivery
+        - orderstatus
+        - restaurant
+        - orderitems
+
+    StatusUpdate:
+      type: object
+      properties:
+        "new status value":
+          $ref: "#/components/schemas/OrderStatus"
+      required:
+        - "new status value"
+
+    OrderitemUpdate:
+      type: object
+      properties:
+        orderitems:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoodItem"
+        "special instructions":
+          type: string
+
+    GenericUpdate:
+      type: object
+      properties:
+        updatefield:
+          type: string
+        updatevalue:
+          oneOf:
+            - type: string
+            - type: integer
+      required:
+        - updatefield
+        - updatevalue
+
+  parameters:
+    customerid:
+      name: customerid
+      in: query
+      description: ID of the customer to filter orders by
+      required: false
+      schema:
+        type: integer
+
+    delivererid:
+      name: delivererid
+      in: query
+      description: ID of the deliverer to filter orders by
+      required: false
+      schema:
+        type: integer
+    
+    orderstatus:
+      name: orderstatus
+      in: query
+      description: Status of the orders to filter by
+      required: false
+      schema:
+        $ref: "#/components/schemas/OrderStatus"
+    
+    orderid:
+      name: orderid
+      in: path
+      description: ID of the order
+      required: true
+      schema:
+        type: integer
+    
+  responses:
+    400Error:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+    404Error:
+      description: Order not found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+    
